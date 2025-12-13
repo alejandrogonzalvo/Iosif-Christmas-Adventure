@@ -1,3 +1,56 @@
-[gd_scene format=3 uid="uid://buuunp2wnq23m"]
+[gd_scene load_steps=8 format=3 uid="uid://buuunp2wnq23m"]
 
-[node name="Node2D" type="Node2D"]
+[ext_resource type="PackedScene" uid="uid://d35rdsp1aowp2" path="res://player2D.tscn" id="1_hbxap"]
+[ext_resource type="Texture2D" uid="uid://be6fowkqv5th7" path="res://icon.svg" id="2_iicca"]
+[ext_resource type="Texture2D" uid="uid://da8s85f5j5mho" path="res://assets/aseprite/gift.png" id="3_cotxi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dbkrs"]
+size = Vector2(245, 20)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hbxap"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hbxap"]
+size = Vector2(27, 24)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k88cc"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 0, 0)
+
+[node name="Level01" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_hbxap")]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(53.5, 30)
+shape = SubResource("RectangleShape2D_dbkrs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor"]
+material = SubResource("CanvasItemMaterial_hbxap")
+position = Vector2(53.999996, 29.5)
+scale = Vector2(1.9218749, 0.1484375)
+texture = ExtResource("2_iicca")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
+
+[node name="Gift" type="RigidBody2D" parent="." groups=["grabbable"]]
+position = Vector2(42, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="Gift"]
+texture_filter = 1
+texture = ExtResource("3_cotxi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gift"]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_hbxap")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Gift"]
+position = Vector2(1, 1)
+amount = 25
+sub_emitter = NodePath(".")
+process_material = SubResource("ParticleProcessMaterial_k88cc")

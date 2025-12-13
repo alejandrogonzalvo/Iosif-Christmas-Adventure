@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3 uid="uid://db8oxetqcv5vo"]
+
+[ext_resource type="Texture2D" uid="uid://cx4w8em5va846" path="res://assets/Rat-DarkGrey-Walk.png" id="1_56ybr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxf6m"]
+atlas = ExtResource("1_56ybr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4yra"]
+atlas = ExtResource("1_56ybr")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kyh5"]
+atlas = ExtResource("1_56ybr")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ungpr"]
+atlas = ExtResource("1_56ybr")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxf6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u4yra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kyh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ungpr")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 5.0
+}]
