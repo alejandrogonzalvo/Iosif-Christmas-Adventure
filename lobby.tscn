@@ -1,6 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://dtchqsdpmc7ma"]
+[gd_scene load_steps=10 format=3 uid="uid://dtchqsdpmc7ma"]
 
 [ext_resource type="Script" uid="uid://boslsdae3rpj1" path="res://player.gd" id="1_ll2xe"]
+[ext_resource type="Script" uid="uid://dxijj6652j1yt" path="res://CameraFollow.gd" id="2_xrgmn"]
+[ext_resource type="PackedScene" uid="uid://btr4i2utb25eh" path="res://level_portal.tscn" id="3_2wvic"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ilcil"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -39,17 +41,28 @@ material = SubResource("StandardMaterial3D_ilcil")
 [node name="Player" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9631028, 0)
 
-[node name="Player" type="CharacterBody3D" parent="Player"]
+[node name="Player" type="CharacterBody3D" parent="Player" node_paths=PackedStringArray("view_camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27234268, 0)
 script = ExtResource("1_ll2xe")
+view_camera = NodePath("../../MainCamera")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player/Player"]
 shape = SubResource("CapsuleShape3D_3hls8")
-
-[node name="Camera3D" type="Camera3D" parent="Player/Player"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4032464, 1.1492987, 3.5941763)
 
 [node name="Player" type="MeshInstance3D" parent="Player/Player"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.027591705, 0)
 mesh = SubResource("CapsuleMesh_ilcil")
 skeleton = NodePath("../..")
+
+[node name="MainCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target_to_follow")]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 12.69076, 6)
+script = ExtResource("2_xrgmn")
+target_to_follow = NodePath("../Player/Player")
+
+[node name="LevelPortal" parent="." instance=ExtResource("3_2wvic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.126423, 1.1904442, 5.5403614)
+level_name = "Level 1"
+
+[node name="LevelPortal2" parent="." instance=ExtResource("3_2wvic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0814786, 1.1904442, 0.7139201)
+level_name = "Level 2"

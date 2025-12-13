@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://btr4i2utb25eh"]
+
+[ext_resource type="Script" uid="uid://dql8b2200wkpn" path="res://LevelPortal.gd" id="1_ds7bs"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_njh1l"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4bddq"]
+radius = 1.0
+
+[node name="LevelPortal" type="Node3D"]
+script = ExtResource("1_ds7bs")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_njh1l")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("CylinderShape3D_4bddq")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+visible = false
+billboard = 1
+text = "LEVEL NAME"
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
