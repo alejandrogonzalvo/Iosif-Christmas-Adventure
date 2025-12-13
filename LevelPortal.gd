@@ -15,7 +15,7 @@ func _ready():
 func _process(delta):
 	if is_player_inside and Input.is_action_just_pressed("Interact"):
 		enter_level()
-
+sa
 func enter_level():
 	if target_level:
 		print("Loading level: " + level_name)

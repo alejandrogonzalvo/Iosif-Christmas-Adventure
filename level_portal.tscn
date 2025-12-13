@@ -1,6 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://btr4i2utb25eh"]
+[gd_scene load_steps=5 format=3 uid="uid://cwsqpd1jnd2b1"]
 
-[ext_resource type="Script" uid="uid://dql8b2200wkpn" path="res://LevelPortal.gd" id="1_ds7bs"]
+[ext_resource type="Script" uid="uid://bsaq17jqldhl7" path="res://LevelPortal.gd" id="1_ds7bs"]
+
+[sub_resource type="PackedScene" id="PackedScene_ds7bs"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_njh1l"]
 top_radius = 1.0
@@ -12,6 +14,7 @@ radius = 1.0
 
 [node name="LevelPortal" type="Node3D"]
 script = ExtResource("1_ds7bs")
+target_level = SubResource("PackedScene_ds7bs")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("CylinderMesh_njh1l")

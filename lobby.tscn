@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://dtchqsdpmc7ma"]
+[gd_scene load_steps=11 format=3 uid="uid://dtchqsdpmc7ma"]
 
 [ext_resource type="Script" uid="uid://boslsdae3rpj1" path="res://player.gd" id="1_ll2xe"]
-[ext_resource type="Script" uid="uid://dxijj6652j1yt" path="res://CameraFollow.gd" id="2_xrgmn"]
-[ext_resource type="PackedScene" uid="uid://btr4i2utb25eh" path="res://level_portal.tscn" id="3_2wvic"]
+[ext_resource type="Script" uid="uid://cy67hea13fhxx" path="res://CameraFollow.gd" id="2_xrgmn"]
+[ext_resource type="PackedScene" uid="uid://cwsqpd1jnd2b1" path="res://level_portal.tscn" id="3_2wvic"]
+[ext_resource type="PackedScene" uid="uid://buuunp2wnq23m" path="res://nivel1.tscn" id="4_tftiq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ilcil"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -61,8 +62,10 @@ target_to_follow = NodePath("../Player/Player")
 
 [node name="LevelPortal" parent="." instance=ExtResource("3_2wvic")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.126423, 1.1904442, 5.5403614)
+target_level = ExtResource("4_tftiq")
 level_name = "Level 1"
 
 [node name="LevelPortal2" parent="." instance=ExtResource("3_2wvic")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0814786, 1.1904442, 0.7139201)
+target_level = null
 level_name = "Level 2"
